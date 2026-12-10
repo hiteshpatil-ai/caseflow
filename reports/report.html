@@ -1,0 +1,37 @@
+<!DOCTYPE html><html><head><meta charset='utf-8'><title>CaseFlow results</title><style>
+body{font-family:Calibri,Segoe UI,Arial,sans-serif;color:#1A1A2E;max-width:1000px;margin:32px auto;padding:0 16px}
+h1{color:#1F5C99;margin-bottom:4px} h2{color:#1F5C99;border-bottom:2px solid #1F5C99;padding-bottom:4px;margin-top:32px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px} .kpi{border:1px solid #ddd;border-radius:8px;padding:14px}
+.kpi b{font-size:28px;color:#1F5C99;display:block} .kpi span{color:#555;font-size:13px}
+.row{display:flex;align-items:center;gap:10px;margin:6px 0} .lbl{width:190px;font-size:14px}
+.track{flex:1;background:#eee;border-radius:4px;height:16px} .fill{height:16px;border-radius:4px} .val{width:90px;font-size:13px;color:#555}
+table{border-collapse:collapse;width:100%;font-size:13px} td,th{border:1px solid #ddd;padding:6px;vertical-align:top;text-align:left}
+th{background:#f3f6fa} .note{color:#888;font-size:12px}</style></head><body>
+<h1>CaseFlow: Tier 0/1 IT and Access Case Automation</h1>
+<p class='note'>Synthetic demo data. Replay of 300 cases written with wording the model never saw in training.</p>
+<div class='kpis'>
+<div class='kpi'><b>51.0%</b><span>closed with no human touch (resolved or policy-declined)</span></div>
+<div class='kpi'><b>57.1%</b><span>of manual handling effort saved (assumed minutes)</span></div>
+<div class='kpi'><b>95.8%</b><span>triage accuracy on cases it automated</span></div>
+<div class='kpi'><b>108.7h</b><span>saved per 1,000 cases</span></div></div>
+<h2>Where every case went</h2><div class='row'><span class='lbl'>Auto Resolved</span><div class='track'><div class='fill' style='width:34.0%;background:#2E7D32'></div></div><span class='val'>102 (34%)</span></div><div class='row'><span class='lbl'>Routed With Diagnosis</span><div class='track'><div class='fill' style='width:26.7%;background:#6A5ACD'></div></div><span class='val'>80 (27%)</span></div><div class='row'><span class='lbl'>Rejected By Policy</span><div class='track'><div class='fill' style='width:17.0%;background:#B26A00'></div></div><span class='val'>51 (17%)</span></div><div class='row'><span class='lbl'>Pending Approval</span><div class='track'><div class='fill' style='width:13.3%;background:#1F5C99'></div></div><span class='val'>40 (13%)</span></div><div class='row'><span class='lbl'>Human Review</span><div class='track'><div class='fill' style='width:9.0%;background:#C62828'></div></div><span class='val'>27 (9%)</span></div>
+<p class='note'>Approvals: 40 requested, 29 approved, 11 denied (simulated approvers). 41 permission set group assignments created, all with an expiry date.</p>
+<h2>Triage model on held-out wording</h2>
+<p>Accuracy <b>0.938</b>, macro-F1 <b>0.917</b>. At confidence threshold 0.6, the model automates <b>89.7%</b> of cases and is correct on <b>95.8%</b> of those; the rest go to a person.</p>
+<table><tr><th>Category</th><th>Precision</th><th>Recall</th><th>F1</th><th>Cases</th></tr><tr><td>access_request</td><td>0.94</td><td>1.00</td><td>0.97</td><td>128</td></tr><tr><td>login_issue</td><td>0.97</td><td>1.00</td><td>0.99</td><td>68</td></tr><tr><td>record_visibility</td><td>0.77</td><td>1.00</td><td>0.87</td><td>51</td></tr><tr><td>how_to</td><td>1.00</td><td>1.00</td><td>1.00</td><td>58</td></tr><tr><td>incident</td><td>1.00</td><td>0.77</td><td>0.87</td><td>62</td></tr><tr><td>offboarding</td><td>1.00</td><td>0.67</td><td>0.80</td><td>33</td></tr></table>
+<h2>Safety checks (run automatically)</h2><ul><li>✅ unauthorised approver blocked</li><li>✅ non allowlisted action blocked</li><li>✅ duplicate action skipped</li><li>✅ audit chain valid</li><li>✅ tampering detected</li></ul><p class='note'>1414 hash-chained audit entries written.</p>
+<h2>Quarterly access review (synthetic org of 500 users)</h2>
+<div class='kpis'>
+<div class='kpi'><b>83.0%</b><span>fewer lines for managers to review (149 flagged out of 877 assignments)</span></div>
+<div class='kpi'><b>58</b><span>access grants revoked (11 high-risk by deadline policy)</span></div>
+<div class='kpi'><b>49</b><span>inactive users frozen</span></div>
+<div class='kpi'><b>25</b><span>managers, each shown only their own team</span></div></div>
+<p>21 lines re-certified as still needed, 21 escalated to the access owner. Wrong reviewer blocked: ✅. Evidence exported to <code>access_review_evidence.csv</code> for audit.</p>
+<h2>Role changes (movers)</h2>
+<p>40 role changes processed: <b>40</b> no-longer-eligible grants removed, 36 new-role baseline bundles added. Example: niamh.iyer468@example.com moved from Finance Analyst to Marketing Specialist, removed Finance_Reporting, added Marketing_Core.</p>
+<h2>Org health before and after</h2>
+<table><tr><th>Finding</th><th>Before review</th><th>After review and role changes</th></tr><tr><td>Inactive Users</td><td>70</td><td>21</td></tr><tr><td>Ineligible Access</td><td>70</td><td>15</td></tr><tr><td>High Risk Recertifications</td><td>9</td><td>6</td></tr></table>
+<p class='note'>What remains after the review: lines managers chose to keep, lines escalated to the access owner, and high-risk access re-certified this quarter (by design it comes back for review every quarter).</p>
+<p class='note'>Governance audit: 375 hash-chained entries, chain valid: ✅.</p>
+<h2>Example cases</h2><table><tr><th>Case text</th><th>Triage</th><th>Outcome</th><th>Actions taken</th></tr><tr><td>Hi team, could you provision Reports Viewer for rohan.iyer@example.com? It's only needed for 3 days. Supporting a customer migration. Approved by my manager.</td><td>access_request<br><small>0.99</small></td><td><b>Auto Resolved</b><br>Granted Reports_Viewer for 3 days (pre-approved low risk).</td><td><small>assign_psg → post_comment → update_case</small></td></tr><tr><td>New starter mei.chen@example.com requires Sales Core for 2 weeks. </td><td>access_request<br><small>0.97</small></td><td><b>Rejected By Policy</b><br>Sales_Core is not eligible for role 'Marketing Specialist' Eligible bundles: Marketing_Core, Reports_Viewer An exception needs a manual review by the access owner</td><td><small>post_comment → update_case</small></td></tr><tr><td>API calls from the middleware are failing with limit exceeded</td><td>incident<br><small>0.76</small></td><td><b>Routed With Diagnosis</b><br>Priority High</td><td><small>post_comment → update_case</small></td></tr><tr><td>HR confirmed Sofia Rossi finishes up tomorrow, can you shut down their login?</td><td>record_visibility<br><small>0.35</small></td><td><b>Human Review</b><br>Low confidence (0.35); sent to the service desk for a person to triage.</td><td><small>update_case</small></td></tr><tr><td>Hi team, could you provision Data Export for sean.walsh@example.com? It's only needed for 7 days. Working on a data clean-up project. Approved by my manager.</td><td>access_request<br><small>0.99</small></td><td><b>Pending Approval</b><br>Data_Export for sean.walsh@example.com, 7 days, high risk, approvers: aoife.byrne@example.com, security-owner@example.com</td><td><small>post_comment → update_case</small></td></tr></table>
+</body></html>

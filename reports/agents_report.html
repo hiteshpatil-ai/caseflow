@@ -1,0 +1,83 @@
+<!DOCTYPE html><html><head><meta charset='utf-8'><title>CaseFlow agent team</title><style>
+body{font-family:Calibri,Segoe UI,Arial,sans-serif;color:#1A1A2E;max-width:1100px;margin:32px auto;padding:0 16px}
+h1{color:#1F5C99;margin-bottom:4px} h2{color:#1F5C99;border-bottom:2px solid #1F5C99;padding-bottom:4px;margin-top:32px}
+h3{color:#1A1A2E;font-size:15px;margin-bottom:4px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px} .kpi{border:1px solid #ddd;border-radius:8px;padding:14px}
+.kpi b{font-size:28px;color:#1F5C99;display:block} .kpi span{color:#555;font-size:13px}
+.row{display:flex;align-items:center;gap:10px;margin:6px 0} .lbl{width:190px;font-size:14px}
+.track{flex:1;background:#eee;border-radius:4px;height:16px} .fill{height:16px;border-radius:4px} .val{width:90px;font-size:13px;color:#555}
+table{border-collapse:collapse;width:100%;font-size:13px} td,th{border:1px solid #ddd;padding:6px;text-align:left;vertical-align:top}
+th{background:#f3f6fa} pre{background:#0f1729;color:#d6e2ff;padding:12px;border-radius:8px;font-size:11.5px;overflow-x:auto}
+.note{color:#888;font-size:12px}</style></head><body>
+<h1>CaseFlow agent team: 15 agents working together</h1>
+<p class='note'>Synthetic data. 300 cases written with wording the triage model never saw; 10% of Salesforce actions were made to fail on purpose.</p>
+<div class='kpis'>
+<div class='kpi'><b>50.7%</b><span>closed with no human touch</span></div>
+<div class='kpi'><b>56.6%</b><span>manual handling effort saved (assumed minutes)</span></div>
+<div class='kpi'><b>2847</b><span>messages between agents (9.5 per case)</span></div>
+<div class='kpi'><b>9</b><span>failed Salesforce actions recovered by the Monitor agent</span></div></div>
+<h2>The team</h2><table><tr><th>Agent</th><th>Its job</th><th>Messages sent (case stream)</th></tr><tr><td><b>intake</b></td><td>Receives the case from Salesforce and normalises it</td><td>300</td></tr><tr><td><b>triage</b></td><td>ML classification and confidence; optional LLM second opinion</td><td>600</td></tr><tr><td><b>knowledge</b></td><td>Answers from the knowledge base with citations; answers other agents' questions</td><td>158</td></tr><tr><td><b>policy</b></td><td>Decides eligibility, risk, approvers and duration</td><td>147</td></tr><tr><td><b>access</b></td><td>Handles access requests end to end</td><td>330</td></tr><tr><td><b>identity</b></td><td>Logins and leavers; asks Knowledge before replying</td><td>159</td></tr><tr><td><b>diagnosis</b></td><td>Prepares targeted checks for visibility cases; asks Policy for the role's bundles</td><td>144</td></tr><tr><td><b>incident</b></td><td>Sets priority, spots duplicates, signals Problem</td><td>42</td></tr><tr><td><b>service_desk</b></td><td>Hands cases to people with the agents' notes</td><td>94</td></tr><tr><td><b>executor</b></td><td>The only agent allowed to change Salesforce (guardrails)</td><td>391</td></tr><tr><td><b>monitor</b></td><td>Retries temporary failures, dead-letters the rest, reconciles access changes</td><td>51</td></tr><tr><td><b>governance</b></td><td>Quarterly access reviews, org health and role changes</td><td>0</td></tr><tr><td><b>approval</b></td><td>Collects approvals from managers and access owners</td><td>131</td></tr><tr><td><b>problem</b></td><td>Finds recurring issues and what to automate next</td><td>0</td></tr><tr><td><b>audit</b></td><td>Hears every message; writes the tamper-evident log</td><td>0</td></tr></table>
+<p class='note'>Governance, Problem and Audit mostly listen during the case stream; their work is shown in the sections below.</p>
+<h2>Where every case went</h2><div class='row'><span class='lbl'>Auto Resolved</span><div class='track'><div class='fill' style='width:33.7%;background:#2E7D32'></div></div><span class='val'>101 (34%)</span></div><div class='row'><span class='lbl'>Routed With Diagnosis</span><div class='track'><div class='fill' style='width:26.7%;background:#6A5ACD'></div></div><span class='val'>80 (27%)</span></div><div class='row'><span class='lbl'>Rejected By Policy</span><div class='track'><div class='fill' style='width:17.0%;background:#B26A00'></div></div><span class='val'>51 (17%)</span></div><div class='row'><span class='lbl'>Pending Approval</span><div class='track'><div class='fill' style='width:13.0%;background:#1F5C99'></div></div><span class='val'>39 (13%)</span></div><div class='row'><span class='lbl'>Human Review</span><div class='track'><div class='fill' style='width:9.7%;background:#C62828'></div></div><span class='val'>29 (10%)</span></div>
+<h2>Resilience and safety</h2><ul>
+<li>Failures injected: {'UNABLE_TO_LOCK_ROW': 9, 'INVALID_CROSS_REFERENCE_KEY': 2}. Monitor retried 9 times with backoff; 2 could not be fixed automatically and went to a person (dead letter).</li>
+<li>Every access change double-checked in Salesforce: {'ok': 40}.</li>
+<li>Approvals: 40 requested, 29 approved, 11 denied. Intruder approval blocked: ✅.</li>
+<li>Audit agent wrote 3560 hash-chained entries; chain valid: ✅.</li></ul>
+<h2>Access governance through the agents (500 users)</h2>
+<p>Managers reviewed <b>149</b> flagged lines instead of 877 (83.0% fewer).
+55 grants revoked, 52 inactive users frozen, 19 re-certified, 23 escalated.
+40 role changes removed 35 stale grants and added 31 new-role bundles.
+After: inactive users 19, ineligible access 20.
+Monitor retried 8 failed changes; dead letters 2.</p>
+<h2>Problem agent: recurring issues and what to automate next</h2>
+<table><tr><th>Theme</th><th>Category</th><th>Cases</th><th>Still handled by people</th><th>Recommendation</th></tr><tr><td>error, account, login, login attempts</td><td>record_visibility</td><td>53</td><td>58.5%</td><td>Engineer-assist candidate: richer diagnosis or a runbook would cut handling time</td></tr><tr><td>log, opens, app opens, change</td><td>how_to</td><td>53</td><td>43.4%</td><td>Knowledge gap: write or improve an article for this question</td></tr><tr><td>days, reports viewer, reports, viewer</td><td>access_request</td><td>86</td><td>19.8%</td><td>Mostly automated: monitor quality</td></tr><tr><td>sign, org, sign org, unable sign</td><td>login_issue</td><td>14</td><td>100.0%</td><td>Automation candidate: repeatable identity/access workflow still done by hand</td></tr><tr><td>report, lands, schedule report, schedule</td><td>how_to</td><td>34</td><td>32.4%</td><td>Review next quarter</td></tr><tr><td>save affects, unexpected exception, unexpected, exception save</td><td>record_visibility</td><td>9</td><td>100.0%</td><td>Review next quarter</td></tr><tr><td>reset, changing, changing laptops, laptops</td><td>login_issue</td><td>22</td><td>18.2%</td><td>Mostly automated: monitor quality</td></tr><tr><td>requires, starter, new, starter requires</td><td>access_request</td><td>29</td><td>0.0%</td><td>Mostly automated: monitor quality</td></tr></table>
+<h2>Agent conversations</h2><h3>Access request that needed two approvals</h3><pre>[  175]   salesforce → case.new                   {}
+[  176]       intake → case.received              {}
+[  177]       triage → case.classified            {&#x27;category&#x27;: &#x27;access_request&#x27;}
+[  178]       triage → route.access_request       {&#x27;category&#x27;: &#x27;access_request&#x27;, &#x27;confidence&#x27;: 0.987}
+[  179]       access → policy.evaluate            {&#x27;for&#x27;: &#x27;access&#x27;}
+[  180]       policy → policy.decision            {&#x27;for&#x27;: &#x27;access&#x27;, &#x27;decision&#x27;: &#x27;NEEDS_APPROVAL&#x27;}
+[  181]       access → approval.request           {&#x27;approvers&#x27;: [&#x27;aoife.byrne@example.com&#x27;, &#x27;security-owner@example.com&#x27;]}
+[  182]       access → action.request             {&#x27;attempt&#x27;: 1, &#x27;actions&#x27;: [&#x27;update_case&#x27;]}
+[  183]       access → case.outcome               {&#x27;status&#x27;: &#x27;PENDING_APPROVAL&#x27;, &#x27;category&#x27;: &#x27;access_request&#x27;, &#x27;summary&#x27;: &#x27;High-risk access requires approval from: aoife.byrne@example.com, security-owner@example.com&#x27;}
+[  184]     approval → approval.notify            {&#x27;approvers&#x27;: [&#x27;aoife.byrne@example.com&#x27;, &#x27;security-owner@example.com&#x27;]}
+[  185]     executor → action.done                {}
+[ 2653]     approval → approval.decision          {}
+[ 2654]     approval → approval.decision          {}
+[ 2655]     approval → action.request             {&#x27;attempt&#x27;: 1, &#x27;actions&#x27;: [&#x27;assign_psg&#x27;, &#x27;post_comment&#x27;, &#x27;update_case&#x27;]}
+[ 2656]     executor → action.verify              {}
+[ 2657]     executor → action.done                {}
+[ 2658]      monitor → action.verified            {&#x27;summary&#x27;: &#x27;assign_psg Data_Export confirmed in Salesforce&#x27;}
+[ 2847]     approval → security.alert             {&#x27;reason&#x27;: &#x27;intruder@example.com tried to approve APR-00001&#x27;}</pre><h3>Login issue: Identity asks Knowledge, then acts</h3><pre>[   12]   salesforce → case.new                   {}
+[   13]       intake → case.received              {}
+[   14]       triage → case.classified            {&#x27;category&#x27;: &#x27;login_issue&#x27;}
+[   15]       triage → route.login_issue          {&#x27;category&#x27;: &#x27;login_issue&#x27;, &#x27;confidence&#x27;: 0.94}
+[   16]     identity → kb.query                   {&#x27;for&#x27;: &#x27;identity&#x27;}
+[   17]    knowledge → kb.answer                  {&#x27;for&#x27;: &#x27;identity&#x27;, &#x27;article&#x27;: &#x27;KB-010&#x27;}
+[   18]     identity → action.request             {&#x27;attempt&#x27;: 1, &#x27;actions&#x27;: [&#x27;reset_password&#x27;, &#x27;post_comment&#x27;, &#x27;update_case&#x27;]}
+[   19]     identity → case.outcome               {&#x27;status&#x27;: &#x27;AUTO_RESOLVED&#x27;, &#x27;category&#x27;: &#x27;login_issue&#x27;, &#x27;summary&#x27;: &#x27;password reset sent&#x27;}
+[   20]     executor → action.done                {}</pre><h3>Visibility issue: Diagnosis asks Policy</h3><pre>[   38]   salesforce → case.new                   {}
+[   39]       intake → case.received              {}
+[   40]       triage → case.classified            {&#x27;category&#x27;: &#x27;record_visibility&#x27;}
+[   41]       triage → route.record_visibility    {&#x27;category&#x27;: &#x27;record_visibility&#x27;, &#x27;confidence&#x27;: 0.627}
+[   42]    diagnosis → policy.eligible_bundles    {&#x27;for&#x27;: &#x27;diagnosis&#x27;}
+[   43]       policy → policy.answer              {&#x27;for&#x27;: &#x27;diagnosis&#x27;}
+[   44]    diagnosis → action.request             {&#x27;attempt&#x27;: 1, &#x27;actions&#x27;: [&#x27;post_comment&#x27;, &#x27;update_case&#x27;]}
+[   45]    diagnosis → case.outcome               {&#x27;status&#x27;: &#x27;ROUTED_WITH_DIAGNOSIS&#x27;, &#x27;category&#x27;: &#x27;record_visibility&#x27;, &#x27;summary&#x27;: &#x27;2 targeted checks for the access engineer&#x27;}
+[   46]     executor → action.done                {}</pre><h3>Salesforce failure: Monitor retries and recovers</h3><pre>[  336]   salesforce → case.new                   {}
+[  337]       intake → case.received              {}
+[  338]       triage → case.classified            {&#x27;category&#x27;: &#x27;access_request&#x27;}
+[  339]       triage → route.access_request       {&#x27;category&#x27;: &#x27;access_request&#x27;, &#x27;confidence&#x27;: 0.939}
+[  340]       access → policy.evaluate            {&#x27;for&#x27;: &#x27;access&#x27;}
+[  341]       policy → policy.decision            {&#x27;for&#x27;: &#x27;access&#x27;, &#x27;decision&#x27;: &#x27;GRANT&#x27;}
+[  342]       access → action.request             {&#x27;attempt&#x27;: 1, &#x27;actions&#x27;: [&#x27;assign_psg&#x27;, &#x27;post_comment&#x27;, &#x27;update_case&#x27;]}
+[  343]       access → case.outcome               {&#x27;status&#x27;: &#x27;AUTO_RESOLVED&#x27;, &#x27;category&#x27;: &#x27;access_request&#x27;, &#x27;summary&#x27;: &#x27;granted Reports_Viewer for 7 days&#x27;}
+[  344]     executor → action.failed              {&#x27;error&#x27;: &#x27;UNABLE_TO_LOCK_ROW: unable to obtain exclusive access to this record&#x27;, &#x27;attempt&#x27;: 1}
+[  345]      monitor → action.request             {&#x27;attempt&#x27;: 2, &#x27;backoff_s&#x27;: 2, &#x27;actions&#x27;: [&#x27;assign_psg&#x27;, &#x27;post_comment&#x27;, &#x27;update_case&#x27;]}
+[  346]     executor → action.failed              {&#x27;error&#x27;: &#x27;UNABLE_TO_LOCK_ROW: unable to obtain exclusive access to this record&#x27;, &#x27;attempt&#x27;: 2}
+[  347]      monitor → action.request             {&#x27;attempt&#x27;: 3, &#x27;backoff_s&#x27;: 4, &#x27;actions&#x27;: [&#x27;assign_psg&#x27;, &#x27;post_comment&#x27;, &#x27;update_case&#x27;]}
+[  348]     executor → action.verify              {}
+[  349]     executor → action.done                {}
+[  350]      monitor → action.verified            {&#x27;summary&#x27;: &#x27;assign_psg Reports_Viewer confirmed in Salesforce&#x27;}</pre>
+</body></html>

@@ -1,0 +1,220 @@
+{
+  "agents": 15,
+  "agent_names": [
+    "intake",
+    "triage",
+    "knowledge",
+    "policy",
+    "access",
+    "identity",
+    "diagnosis",
+    "incident",
+    "service_desk",
+    "executor",
+    "monitor",
+    "governance",
+    "approval",
+    "problem",
+    "audit"
+  ],
+  "cases": 300,
+  "by_status": {
+    "AUTO_RESOLVED": 101,
+    "REJECTED_BY_POLICY": 51,
+    "ROUTED_WITH_DIAGNOSIS": 80,
+    "HUMAN_REVIEW": 29,
+    "PENDING_APPROVAL": 39
+  },
+  "closed_without_human_pct": 50.7,
+  "auto_resolved_pct": 33.7,
+  "pct_effort_saved": 56.6,
+  "messages_exchanged": 2847,
+  "avg_messages_per_case": 9.5,
+  "messages_by_agent": {
+    "salesforce": 300,
+    "intake": 300,
+    "triage": 600,
+    "access": 330,
+    "policy": 147,
+    "executor": 391,
+    "monitor": 51,
+    "identity": 159,
+    "knowledge": 158,
+    "incident": 42,
+    "diagnosis": 144,
+    "service_desk": 94,
+    "approval": 131
+  },
+  "resilience": {
+    "failures_injected": {
+      "UNABLE_TO_LOCK_ROW": 9,
+      "INVALID_CROSS_REFERENCE_KEY": 2
+    },
+    "retries": 9,
+    "dead_letters": 2,
+    "reconciliation": {
+      "ok": 40
+    }
+  },
+  "approvals": {
+    "requested": 40,
+    "approved": 29,
+    "denied": 11,
+    "intruder_blocked": true
+  },
+  "audit": {
+    "entries": 3560,
+    "chain_valid": true
+  },
+  "governance": {
+    "review": {
+      "assignments_in_org": 877,
+      "lines_sent_to_managers": 149,
+      "review_lines_reduced_pct": 83.0,
+      "inactive_users": 70,
+      "ineligible_access": 70,
+      "high_risk_recertifications": 9,
+      "revoked": 55,
+      "frozen": 52,
+      "kept": 19,
+      "escalated": 23,
+      "revoked_by_deadline_policy": 6,
+      "managers": 25
+    },
+    "rescan_after": {
+      "inactive_users": 19,
+      "ineligible_access": 20,
+      "high_risk_recertifications": 5
+    },
+    "role_changes": 40,
+    "access_removed": 35,
+    "baseline_added": 31,
+    "failures_injected": {
+      "UNABLE_TO_LOCK_ROW": 8,
+      "INVALID_CROSS_REFERENCE_KEY": 2
+    },
+    "retries": 8,
+    "dead_letters": 2,
+    "audit_entries": 1048,
+    "audit_valid": true
+  },
+  "problems": [
+    {
+      "theme": "error, account, login, login attempts",
+      "cases": 53,
+      "category": "record_visibility",
+      "still_handled_by_people_pct": 58.5,
+      "recommendation": "Engineer-assist candidate: richer diagnosis or a runbook would cut handling time"
+    },
+    {
+      "theme": "log, opens, app opens, change",
+      "cases": 53,
+      "category": "how_to",
+      "still_handled_by_people_pct": 43.4,
+      "recommendation": "Knowledge gap: write or improve an article for this question"
+    },
+    {
+      "theme": "days, reports viewer, reports, viewer",
+      "cases": 86,
+      "category": "access_request",
+      "still_handled_by_people_pct": 19.8,
+      "recommendation": "Mostly automated: monitor quality"
+    },
+    {
+      "theme": "sign, org, sign org, unable sign",
+      "cases": 14,
+      "category": "login_issue",
+      "still_handled_by_people_pct": 100.0,
+      "recommendation": "Automation candidate: repeatable identity/access workflow still done by hand"
+    },
+    {
+      "theme": "report, lands, schedule report, schedule",
+      "cases": 34,
+      "category": "how_to",
+      "still_handled_by_people_pct": 32.4,
+      "recommendation": "Review next quarter"
+    },
+    {
+      "theme": "save affects, unexpected exception, unexpected, exception save",
+      "cases": 9,
+      "category": "record_visibility",
+      "still_handled_by_people_pct": 100.0,
+      "recommendation": "Review next quarter"
+    },
+    {
+      "theme": "reset, changing, changing laptops, laptops",
+      "cases": 22,
+      "category": "login_issue",
+      "still_handled_by_people_pct": 18.2,
+      "recommendation": "Mostly automated: monitor quality"
+    },
+    {
+      "theme": "requires, starter, new, starter requires",
+      "cases": 29,
+      "category": "access_request",
+      "still_handled_by_people_pct": 0.0,
+      "recommendation": "Mostly automated: monitor quality"
+    }
+  ],
+  "transcripts": {
+    "Access request that needed two approvals": [
+      "[  175]   salesforce \u2192 case.new                   {}",
+      "[  176]       intake \u2192 case.received              {}",
+      "[  177]       triage \u2192 case.classified            {'category': 'access_request'}",
+      "[  178]       triage \u2192 route.access_request       {'category': 'access_request', 'confidence': 0.987}",
+      "[  179]       access \u2192 policy.evaluate            {'for': 'access'}",
+      "[  180]       policy \u2192 policy.decision            {'for': 'access', 'decision': 'NEEDS_APPROVAL'}",
+      "[  181]       access \u2192 approval.request           {'approvers': ['aoife.byrne@example.com', 'security-owner@example.com']}",
+      "[  182]       access \u2192 action.request             {'attempt': 1, 'actions': ['update_case']}",
+      "[  183]       access \u2192 case.outcome               {'status': 'PENDING_APPROVAL', 'category': 'access_request', 'summary': 'High-risk access requires approval from: aoife.byrne@example.com, security-owner@example.com'}",
+      "[  184]     approval \u2192 approval.notify            {'approvers': ['aoife.byrne@example.com', 'security-owner@example.com']}",
+      "[  185]     executor \u2192 action.done                {}",
+      "[ 2653]     approval \u2192 approval.decision          {}",
+      "[ 2654]     approval \u2192 approval.decision          {}",
+      "[ 2655]     approval \u2192 action.request             {'attempt': 1, 'actions': ['assign_psg', 'post_comment', 'update_case']}",
+      "[ 2656]     executor \u2192 action.verify              {}",
+      "[ 2657]     executor \u2192 action.done                {}",
+      "[ 2658]      monitor \u2192 action.verified            {'summary': 'assign_psg Data_Export confirmed in Salesforce'}",
+      "[ 2847]     approval \u2192 security.alert             {'reason': 'intruder@example.com tried to approve APR-00001'}"
+    ],
+    "Login issue: Identity asks Knowledge, then acts": [
+      "[   12]   salesforce \u2192 case.new                   {}",
+      "[   13]       intake \u2192 case.received              {}",
+      "[   14]       triage \u2192 case.classified            {'category': 'login_issue'}",
+      "[   15]       triage \u2192 route.login_issue          {'category': 'login_issue', 'confidence': 0.94}",
+      "[   16]     identity \u2192 kb.query                   {'for': 'identity'}",
+      "[   17]    knowledge \u2192 kb.answer                  {'for': 'identity', 'article': 'KB-010'}",
+      "[   18]     identity \u2192 action.request             {'attempt': 1, 'actions': ['reset_password', 'post_comment', 'update_case']}",
+      "[   19]     identity \u2192 case.outcome               {'status': 'AUTO_RESOLVED', 'category': 'login_issue', 'summary': 'password reset sent'}",
+      "[   20]     executor \u2192 action.done                {}"
+    ],
+    "Visibility issue: Diagnosis asks Policy": [
+      "[   38]   salesforce \u2192 case.new                   {}",
+      "[   39]       intake \u2192 case.received              {}",
+      "[   40]       triage \u2192 case.classified            {'category': 'record_visibility'}",
+      "[   41]       triage \u2192 route.record_visibility    {'category': 'record_visibility', 'confidence': 0.627}",
+      "[   42]    diagnosis \u2192 policy.eligible_bundles    {'for': 'diagnosis'}",
+      "[   43]       policy \u2192 policy.answer              {'for': 'diagnosis'}",
+      "[   44]    diagnosis \u2192 action.request             {'attempt': 1, 'actions': ['post_comment', 'update_case']}",
+      "[   45]    diagnosis \u2192 case.outcome               {'status': 'ROUTED_WITH_DIAGNOSIS', 'category': 'record_visibility', 'summary': '2 targeted checks for the access engineer'}",
+      "[   46]     executor \u2192 action.done                {}"
+    ],
+    "Salesforce failure: Monitor retries and recovers": [
+      "[  336]   salesforce \u2192 case.new                   {}",
+      "[  337]       intake \u2192 case.received              {}",
+      "[  338]       triage \u2192 case.classified            {'category': 'access_request'}",
+      "[  339]       triage \u2192 route.access_request       {'category': 'access_request', 'confidence': 0.939}",
+      "[  340]       access \u2192 policy.evaluate            {'for': 'access'}",
+      "[  341]       policy \u2192 policy.decision            {'for': 'access', 'decision': 'GRANT'}",
+      "[  342]       access \u2192 action.request             {'attempt': 1, 'actions': ['assign_psg', 'post_comment', 'update_case']}",
+      "[  343]       access \u2192 case.outcome               {'status': 'AUTO_RESOLVED', 'category': 'access_request', 'summary': 'granted Reports_Viewer for 7 days'}",
+      "[  344]     executor \u2192 action.failed              {'error': 'UNABLE_TO_LOCK_ROW: unable to obtain exclusive access to this record', 'attempt': 1}",
+      "[  345]      monitor \u2192 action.request             {'attempt': 2, 'backoff_s': 2, 'actions': ['assign_psg', 'post_comment', 'update_case']}",
+      "[  346]     executor \u2192 action.failed              {'error': 'UNABLE_TO_LOCK_ROW: unable to obtain exclusive access to this record', 'attempt': 2}",
+      "[  347]      monitor \u2192 action.request             {'attempt': 3, 'backoff_s': 4, 'actions': ['assign_psg', 'post_comment', 'update_case']}",
+      "[  348]     executor \u2192 action.verify              {}",
+      "[  349]     executor \u2192 action.done                {}",
+      "[  350]      monitor \u2192 action.verified            {'summary': 'assign_psg Reports_Viewer confirmed in Salesforce'}"
+    ]
+  }
+}

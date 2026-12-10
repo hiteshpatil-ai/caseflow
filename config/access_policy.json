@@ -1,0 +1,33 @@
+{
+  "_comment": "Mirrors a Salesforce Custom Metadata Type (Access_Policy__mdt). Admins change access rules here, not in code.",
+  "default_duration_days": 30,
+  "permission_set_groups": {
+    "Reports_Viewer":    {"risk": "low",  "approval": "none",    "max_days": 365},
+    "Knowledge_Author":  {"risk": "low",  "approval": "none",    "max_days": 365},
+    "Sales_Core":        {"risk": "medium", "approval": "manager", "max_days": 365},
+    "Service_Core":      {"risk": "medium", "approval": "manager", "max_days": 365},
+    "Marketing_Core":    {"risk": "medium", "approval": "manager", "max_days": 365},
+    "Finance_Reporting": {"risk": "medium", "approval": "manager", "max_days": 90},
+    "Sales_Ops_Admin":   {"risk": "high", "approval": "manager_and_owner", "max_days": 30},
+    "Data_Export":       {"risk": "high", "approval": "manager_and_owner", "max_days": 7}
+  },
+  "role_eligibility": {
+    "Sales Rep":            ["Sales_Core", "Reports_Viewer"],
+    "Sales Ops":            ["Sales_Core", "Reports_Viewer", "Sales_Ops_Admin", "Data_Export"],
+    "Support Agent":        ["Service_Core", "Knowledge_Author", "Reports_Viewer"],
+    "Finance Analyst":      ["Finance_Reporting", "Reports_Viewer", "Data_Export"],
+    "Marketing Specialist": ["Marketing_Core", "Reports_Viewer"]
+  },
+  "role_baseline": {
+    "Sales Rep": "Sales_Core",
+    "Sales Ops": "Sales_Core",
+    "Support Agent": "Service_Core",
+    "Finance Analyst": "Finance_Reporting",
+    "Marketing Specialist": "Marketing_Core"
+  },
+  "review": {"inactive_days": 90, "recertify_high_risk": true, "unreviewed_high_risk_action": "revoke"},
+  "access_owners": {
+    "Sales_Ops_Admin": "it-access-owner@example.com",
+    "Data_Export": "security-owner@example.com"
+  }
+}
